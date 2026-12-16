@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stomatološka ordinacija Janketić, Šabac</title>
-<meta name="description" content="Stomatološka ordinacija Janketić u Šapcu, Knez Mihailova 73. Ortodoncija, MegaGen implantati, bezmetalna keramika, beljenje i dečja stomatologija. Ocena 5,0 na Google-u.">
+<meta name="description" content="Stomatološka ordinacija Janketić u Šapcu, Knez Mihailova 73. Ortodoncija, MegaGen implantati, bezmetalna keramika, izbeljivanje zuba i dečja stomatologija. Ocena 5,0 na Google-u.">
 <meta property="og:title" content="Stomatološka ordinacija Janketić, Šabac">
 <meta property="og:description" content="Strah od zubara ostaje ispred vrata. Ortodoncija, implantati i estetska stomatologija u Šapcu.">
 <meta property="og:type" content="website">
@@ -337,6 +337,9 @@ cite { display: block; margin-top: 12px; font-style: normal; font-size: 15px; co
 .status.open .pin { background: var(--accent); }
 .kontakt .actions { margin-top: 40px; }
 
+/* zadnja stavka nema liniju, jer odmah ispod ide linija sekcije */
+.points li:last-child, .svc li:last-child, .quotes li:last-child, .info dt:last-of-type, .info dd:last-of-type { padding-bottom: 0; border-bottom: 0; }
+
 /* footer */
 .foot { border-top: 1px solid var(--line); padding: 56px 0 40px; font-size: 15px; color: var(--muted); }
 .foot-top { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
@@ -360,10 +363,13 @@ cite { display: block; margin-top: 12px; font-style: normal; font-size: 15px; co
   .brand b { font-size: 22px; }
   .hero { min-height: auto; }
   .hero h1 { font-size: min(52px, 9.8vw); }
-  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: calc(var(--nav-h) + 32px) 0 48px; }
-  .hero .lede { margin-top: 24px; }
-  .hero .actions { margin-top: 28px; }
-  .door { aspect-ratio: 4 / 3; max-height: none; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: calc(var(--nav-h) + 16px) 0 48px; }
+  /* naslov, slika, dugme i ocena staju na prvi ekran; slika uzima svu preostalu visinu, najvise do pune razmere 900x1182 */
+  .hero-grid > div:first-child { display: contents; }
+  .hero h1 { order: 1; }
+  .door { order: 2; aspect-ratio: auto; max-height: none; height: clamp(240px, 100svh - 256px - 20vw, (100vw - 48px) * 1.3133); }
+  .hero .actions { order: 3; margin-top: 0; gap: 12px; }
+  .hero .lede { order: 4; margin-top: 0; }
   .actions { gap: 20px; }
   .actions .btn { width: 100%; }
   h2 { font-size: min(36px, 9.2vw); }
@@ -378,8 +384,8 @@ cite { display: block; margin-top: 12px; font-style: normal; font-size: 15px; co
   .doc blockquote { margin-top: 24px; padding-top: 20px; }
   .doc blockquote p { font-size: 22px; }
   .points, .svc, .quotes, .info { margin-top: 32px; }
-  .svc li { padding: 20px 0; }
-  .quotes li { padding: 20px 0; }
+  .svc li:not(:last-child), .quotes li:not(:last-child) { padding: 20px 0; }
+  .svc li:last-child, .quotes li:last-child { padding-top: 20px; }
   .score { margin-top: 24px; }
   .stage { display: none; }
   .svc li { grid-template-columns: minmax(0, 1fr) 88px; column-gap: 20px; align-items: start; }
@@ -515,7 +521,7 @@ cite { display: block; margin-top: 12px; font-style: normal; font-size: 15px; co
         <li data-i="0" class="is-active"><div><h3>Ortodoncija</h3><p>Fiksne proteze sa&nbsp;metalnim, safirnim ili ICONIX zlatnim bravicama. Za&nbsp;decu u&nbsp;rastu mobilni aparati i&nbsp;Myobrace.</p></div><img class="thumb" src="img/usluga-ortodoncija-mala.webp" alt="" width="264" height="330" loading="lazy"></li>
         <li data-i="1"><div><h3>Implantati</h3><p>MegaGen implantati, od&nbsp;jednog zuba do&nbsp;All-on-X za&nbsp;bezubu vilicu. Ordinacija&nbsp;je zvanični partner MegaGen-a.</p></div><img class="thumb" src="img/usluga-implantati-mala.webp" alt="" width="264" height="330" loading="lazy"></li>
         <li data-i="2"><div><h3>Krunice i&nbsp;keramika</h3><p>Bezmetalna keramika i&nbsp;cirkon. Stare metalo-keramičke krunice menjamo krunicama u&nbsp;boji tvojih zuba.</p></div><img class="thumb" src="img/usluga-keramika-mala.webp" alt="" width="264" height="330" loading="lazy"></li>
-        <li data-i="3"><div><h3>Beljenje zuba</h3><p>Ordinacijsko beljenje u&nbsp;jednoj poseti, za&nbsp;30&nbsp;do&nbsp;60&nbsp;minuta.</p></div><img class="thumb" src="img/usluga-beljenje-mala.webp" alt="" width="264" height="330" loading="lazy"></li>
+        <li data-i="3"><div><h3>Izbeljivanje zuba</h3><p>Ordinacijsko izbeljivanje u&nbsp;jednoj poseti, za&nbsp;30&nbsp;do&nbsp;60&nbsp;minuta.</p></div><img class="thumb" src="img/usluga-beljenje-mala.webp" alt="" width="264" height="330" loading="lazy"></li>
         <li data-i="4"><div><h3>Dečja stomatologija</h3><p>Plombe u&nbsp;boji, diploma za&nbsp;šampiona pranja zuba i&nbsp;lasersko uklanjanje frenuluma bez šavova.</p></div><img class="thumb" src="img/usluga-deca-mala.webp" alt="" width="264" height="330" loading="lazy"></li>
         <li data-i="5"><div><h3>Pregledi i&nbsp;desni</h3><p>Redovni pregledi, skidanje kamenca i&nbsp;lečenje parodontopatije laserom.</p></div><img class="thumb" src="img/usluga-pregledi-mala.webp" alt="" width="264" height="330" loading="lazy"></li>
       </ul>
